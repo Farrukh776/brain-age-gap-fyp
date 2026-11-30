@@ -57,9 +57,13 @@ Outcome definition:
   progressor: 148 (96%) were recorded as dementia due to AD (137 probable, 9 possible, 2 not
   recorded) and 6 (4%) as another cause (3 other, 1 PSP, 1 NPH, 1 primary progressive
   aphasia); by split 3 train, 1 validation, 2 test. The outcome is therefore "progression to
-  dementia within 36 months (96% recorded as due to AD)". An AD-only sensitivity analysis
-  (excluding the 6) is planned for session 12; the original labels stay primary because they
-  were fixed before any model was trained.
+  dementia within 36 months (96% recorded as due to AD)". The original labels stay primary
+  because they were fixed before any model was trained (decision 37).
+- **AD-only sensitivity analysis (decision 37, done 2026-11-30):** `src/cohort/dementia_cause.py`
+  flags the 6 (local `data/tables/mci_dementia_cause.csv`). BAG (train + validation, 380):
+  corrected difference +2.29 years [1.56, 3.04], Hedges' g 0.65, Welch p 7e-9 (primary 384:
+  +2.40, g 0.68, p 1e-9). E1/E2 test (67, from saved predictions): logistic regression AUC 0.586
+  / 0.588, E2 - E1 +0.002, p 0.77 (primary: +0.002, p 0.77). Both conclusions are unchanged.
 
 Exclusion:
 - Diagnosed CN at any follow-up visit (reverters), unless already a progressor

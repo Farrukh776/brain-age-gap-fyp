@@ -12,6 +12,11 @@ computed for MCI participants, and nested progression models (E1-E5) isolate BAG
 Dataset: ADNI, T1-weighted structural MRI. Output: a reproducible research prototype, not a
 clinical system.
 
+Outcome as labelled (decision 37): **progression to dementia within 36 months (96% recorded as
+due to AD)**. ADNI's diagnosis code says "Dementia" without the cause; 148 of 154 progressors
+are recorded as AD. Results use these labels; an AD-only sensitivity analysis without the 6
+others is reported alongside (FYP-I: unchanged conclusions; E3-E5: both versions reported).
+
 ## 2. Research questions
 
 - **Primary:** Does BAG add predictive information beyond chronological age for MCI-to-AD

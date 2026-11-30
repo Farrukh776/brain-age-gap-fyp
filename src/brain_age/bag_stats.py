@@ -2,6 +2,7 @@
 
     python -m src.brain_age.bag_stats                 # MCI train + validation (384 subjects)
     python -m src.brain_age.bag_stats --all-splits    # ONLY after E1-E5 are frozen and tested
+    python -m src.brain_age.bag_stats --ad-only       # decision 37: without non-AD progressors
 
 Reads outputs/brain_age/bag/bag_table.csv (from bag_table.py).
 Primary: Welch t-test on the corrected BAG (two-sided), with mean difference and Hedges' g, each
@@ -97,6 +98,9 @@ def main() -> None:
     parser.add_argument("--config", default="configs/brain_age.yaml")
     parser.add_argument("--all-splits", action="store_true",
                         help="include MCI test subjects: only after E1-E5 are frozen (decision 32)")
+    parser.add_argument("--ad-only", action="store_true",
+                        help="drop progressors with a non-AD cause (decision 37; needs "
+                             "data/tables/mci_dementia_cause.csv from src.cohort.dementia_cause)")
     args = parser.parse_args()
     cfg = yaml.safe_load(open(args.config))
     dest = Path(cfg["paths"]["out_dir"]) / "bag"
@@ -104,10 +108,17 @@ def main() -> None:
     subset = "all splits" if args.all_splits else "train + validation"
     if not args.all_splits:
         t = t[t["split"].isin(["train", "val"])]
-    tag = subset.replace(" + ", "_").replace(" ", "_")
+    if args.ad_only:
+        cause = pd.read_csv("data/tables/mci_dementia_cause.csv")
+        non_ad = set(cause.loc[cause["non_ad"] == 1, "RID"])
+        assert set(t["RID"]) <= set(cause["RID"]), "a BAG subject has no cause entry"
+        print(f"AD-only: dropping {t['RID'].isin(non_ad).sum()} non-AD progressors")
+        t = t[~t["RID"].isin(non_ad)]
+        subset += ", AD-only"
+    tag = subset.replace(" + ", "_").replace(", ", "_").replace(" ", "_").replace("-", "_")
 
     prog, stab = t[t["label"] == 1], t[t["label"] == 0]
-    res = {"subset": subset, "n_subjects": len(t), "decision": 32,
+    res = {"subset": subset, "n_subjects": len(t), "decision": 37 if args.ad_only else 32,
            "groups": {NAMES[k]: {"bag": describe(g["bag"].to_numpy()),
                                  "bag_raw": describe(g["bag_raw"].to_numpy()),
                                  "age": describe(g["age"].to_numpy())}
