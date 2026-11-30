@@ -38,6 +38,8 @@ def test_seed_42_everywhere():
             code = (ROOT / "src" / "preprocessing" / "preprocess.py").read_text()
             assert "SetMetricSamplingPercentage(0.25, 42)" in code
             continue
+        if path.name == "fingerprints.yaml":
+            continue  # expected file hashes only; nothing random runs from it
         assert yaml.safe_load(open(path)).get("seed") == 42, path.name
 
 
