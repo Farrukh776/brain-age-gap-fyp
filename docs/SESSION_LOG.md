@@ -5,6 +5,39 @@ Step numbers refer to `ROADMAP.md`. Never put subject IDs or data values here.
 
 ---
 
+## 2026-11-30 (Session 11)
+
+**Current step:** 10 (FYP-I deliverables): report drafted, team guide published. Next session: a
+supporting nested cross-validation for E1/E2 (option B, below), then the presentation slides.
+
+**Done**
+- Report: Table 1 row for Moradi 2015 corrected (its AUC comes from cross-validation with no
+  separate test set; the earlier "feature selection on the same data" could not be supported).
+  Rebuilt; `train.py` checked unchanged since its last commit.
+- Prepared answers on the two expected supervisor questions, dataset size and low scores, and
+  why the MCI test set is 69 (15% of 453; a 30% test would only narrow the AUC margin from about
+  +-0.15 to +-0.11 while cutting training). Cuingnet 2011 used 509 people in total (checked).
+- Team guide (private artifact, local copy `outputs/report/FYP-I_Team_Guide.html`) extended:
+  why the test set is small, dataset size and rows for E1-E5, voxels and PCA in plain words,
+  a defence section on size and scores, and the nested cross-validation plan.
+- From now on commits carry no Claude co-author line (team request).
+
+**Next (session 12)**
+1. Write decision 37 BEFORE running: supporting nested cross-validation for E1 and E2 on the 384
+   MCI train + validation subjects only (test 69 untouched; frozen models unchanged): 10 repeats
+   x 5 outer folds, logistic regression only, the same grid and inner 5-fold CV tuning as
+   decision 33 inside every outer training part, same seed; report mean AUC, spread, and the
+   paired E2 - E1 difference across rounds; reported next to the frozen test, never instead of
+   it. Random forest left out (about 13 hours); optional later.
+2. Write `src/progression/nested_cv.py`, run it in the background (about 1.5-2 hours), log it.
+3. Presentation slides; supervisor approval of the report; open items from session 10.
+
+**Open questions**
+- Unchanged from session 10 (supervisor sign-off on the cohort definition and report, team
+  items in roadmap steps 1-3, grey-matter maps question, frozen-model backup).
+
+---
+
 ## 2026-11-28 (Session 10)
 
 **Current step:** 10 (FYP-I deliverables). Report figures done; report will be Word (.docx) on the

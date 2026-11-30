@@ -88,6 +88,9 @@ Tick items as they are completed. Steps are done in order.
 - [x] E2 vs E1 comparison (DeLong or bootstrap) with confidence intervals
       (LR difference +0.002, DeLong 95% CI [-0.011, +0.014], p 0.77: no evidence age adds)
 
+- [ ] Supporting analysis: nested repeated cross-validation of E1/E2 on the 384 non-test MCI
+      subjects (option B; decision 37 to be written first; planned for session 12)
+
 ## Step 10: FYP-I deliverables
 - [ ] Report: literature review, cohort flow diagram, preprocessing, brain age, BAG, E1/E2
       (2026-11-28: full draft on the FYP-I Final Report template, 40 pages, local
