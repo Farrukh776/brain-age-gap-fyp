@@ -1,0 +1,15 @@
+# Nested repeated CV and supporting checks for the E1/E2 test result (decision 38)
+# src/progression/nested_cv.py. MCI train + validation only (384); the test set is never read.
+base_config: configs/e1.yaml     # data paths and the decision 33 grid (e1.yaml == e2.yaml apart from age)
+seed: 42                         # inner CV seed; outer repeat r uses seed + r
+repeats: 10
+outer_folds: 5
+inner_folds: 5
+fractions: [0.25, 0.5, 0.75, 1.0]   # (b) learning curve, E1, share of each outer training part
+chance_check:                    # (a) random test-sized subsets of the out-of-fold predictions
+  subsets_per_repeat: 1000
+  n_stable: 45
+  n_progressors: 24
+  test_auc_e1: 0.576             # frozen E1 logistic regression on the MCI test set (decision 36)
+  threshold_share: 0.05          # >= 5% -> consistent with sampling variation
+out_dir: outputs/progression/nested_cv

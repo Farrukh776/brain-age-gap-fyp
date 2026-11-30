@@ -92,8 +92,11 @@ Tick items as they are completed. Steps are done in order.
       outcome renamed "dementia within 36 months (96% due to AD)" (decision 37; session 12)
       (2026-11-30: analysis done, conclusions unchanged: BAG +2.29 y, p 7e-9; test E2 - E1
       +0.002, p 0.77. Still to do: rename in report Ch. 1, 3, 6 and the team guide)
-- [ ] Review concern 2, low test AUC: nested repeated CV, learning curve, class-imbalance and
+- [x] Review concern 2, low test AUC: nested repeated CV, learning curve, class-imbalance and
       feature checks on the 384 non-test MCI subjects (decision 38; session 12)
+      (2026-11-30: nested CV AUC 0.639, SD 0.052; 27.6% of test-sized subsets score <= 0.576,
+      so the test result is consistent with sampling variation; E2 - E1 -0.004; learning curve
+      still rising; class weights make no difference. Still to add to report Ch. 5-6)
 - [ ] Review concern 3, reproducibility: clean-clone rerun, identical-output check, preprocessing
       spot check, `docs/REPRODUCIBILITY.md` with output fingerprints (session 12)
 
