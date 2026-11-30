@@ -8,6 +8,8 @@ Brain Age Gap add predictive value beyond chronological age for MCI-to-AD progre
 1. Read the top entry of `docs/SESSION_LOG.md` (where the last session stopped, what is next).
 2. Read `docs/ROADMAP.md` (which step we are on) and `docs/PROJECT_CONTEXT.md` (scope and rules).
 3. Check `docs/decisions.md` before proposing anything it already settles.
+4. When starting FYP-II work, also read `docs/fyp2_context_review.md` (label and reproducibility
+   notes kept out of the FYP-I report).
 
 ## End of every session
 

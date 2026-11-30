@@ -4,15 +4,16 @@ Tick items as they are completed. Steps are done in order.
 
 ## Step 1: ADNI access
 - [x] ADNI access granted
-- [ ] All three members can log in to the IDA (or access arranged via supervisor)
+- [x] All three members can log in to the IDA (or access arranged via supervisor)
+      (2026-12-01: Anfas and Asher confirmed)
 
 ## Step 2: Repository
 - [x] GitHub repo created (public, see decision 3), starter files pushed
-- [ ] Teammates and supervisor added as collaborators
-- [ ] Every member has cloned and pushed one test branch
+- [x] Teammates and supervisor added as collaborators
+- [x] Every member has cloned and pushed one test branch
 
 ## Step 3: Environment
-- [ ] Conda environment `fyp` works on all machines (Farrukh: done 2026-11-13; Anfas, Asher: pending)
+- [x] Conda environment `fyp` works on all machines (Farrukh: 2026-11-13; Anfas, Asher: 2026-12-01)
 - [x] Storage location for scans decided (see decision 6)
 - [x] GPU access confirmed
       (2026-11-28: resolved through Google Colab, decisions 28 and 29; lab GPU not needed)
@@ -88,15 +89,16 @@ Tick items as they are completed. Steps are done in order.
 - [x] E2 vs E1 comparison (DeLong or bootstrap) with confidence intervals
       (LR difference +0.002, DeLong 95% CI [-0.011, +0.014], p 0.77: no evidence age adds)
 
-- [ ] Review concern 1, labels: AD-only sensitivity analysis (6 non-AD progressors excluded) and
+- [x] Review concern 1, labels: AD-only sensitivity analysis (6 non-AD progressors excluded) and
       outcome renamed "dementia within 36 months (96% due to AD)" (decision 37; session 12)
       (2026-11-30: analysis done, conclusions unchanged: BAG +2.29 y, p 7e-9; test E2 - E1
-      +0.002, p 0.77. Still to do: rename in report Ch. 1, 3, 6 and the team guide)
+      +0.002, p 0.77. 2026-12-01: team chose to keep concerns 1 and 3 out of the FYP-I report;
+      recorded for FYP-II in `docs/fyp2_context_review.md`)
 - [x] Review concern 2, low test AUC: nested repeated CV, learning curve, class-imbalance and
       feature checks on the 384 non-test MCI subjects (decision 38; session 12)
       (2026-11-30: nested CV AUC 0.639, SD 0.052; 27.6% of test-sized subsets score <= 0.576,
       so the test result is consistent with sampling variation; E2 - E1 -0.004; learning curve
-      still rising; class weights make no difference. Still to add to report Ch. 5-6)
+      still rising; class weights make no difference. 2026-12-01: added to report 6.2.4 with Figure 9)
 - [x] Review concern 3, reproducibility: clean-clone rerun, identical-output check, preprocessing
       spot check, `docs/REPRODUCIBILITY.md` with output fingerprints (session 12)
       (2026-11-30: everything from the stored scans onwards identical in a clean clone + fresh
@@ -106,7 +108,10 @@ Tick items as they are completed. Steps are done in order.
 ## Step 10: FYP-I deliverables
 - [ ] Report: literature review, cohort flow diagram, preprocessing, brain age, BAG, E1/E2
       (2026-11-28: full draft on the FYP-I Final Report template, 40 pages, local
-      `outputs/report/FYP-I_Report.docx`; built by `src/report/build_report.js`; needs supervisor
+      `outputs/report/FYP-I_Report.docx`; built by `src/report/build_report.js`; 2026-12-01: shortened
+      to 32 pages, concern 2 added (6.2.4), FYP-I tasks divided per member (7.2); needs supervisor
       approval, submission date, and the team's check of roles and timeline)
 - [ ] FYP-II plan (E3-E5, XAI, calibration)
+      (2026-12-01: drafted in report 7.4; FYP-II context in `docs/fyp2_context_review.md`;
+      needs supervisor agreement)
 - [ ] Presentation slides

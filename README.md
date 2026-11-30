@@ -103,6 +103,8 @@ use a test set are run **once**, after the pipeline is frozen; the scripts refus
 8. **Review analyses** (session 12): `python -m src.cohort.dementia_cause`, then
    `python -m src.brain_age.bag_stats --ad-only` and `python -m src.progression.sensitivity_ad_only`
    (decision 37); `python -m src.progression.nested_cv` (decision 38, about 26 min).
+   Concerns 1 and 3 are not in the FYP-I report; their summary for FYP-II is
+   [docs/fyp2_context_review.md](docs/fyp2_context_review.md).
 
 Results of every run: [docs/experiment_log.md](docs/experiment_log.md).
 

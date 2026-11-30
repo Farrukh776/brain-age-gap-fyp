@@ -11,6 +11,8 @@ ROC curves) are also copied to docs/figures/ for the repository. No subject IDs 
                         and the brain-age gap against age before and after bias correction
   bag_groups.png        corrected BAG, stable vs progressor (MCI train + validation, decision 32)
   roc_curves.png        E1 vs E2 ROC curves (logistic regression) on validation and on test
+  nested_cv.png         nested CV (decision 38): E1 fold AUCs with the test result, and the
+                        learning curve (summary values only, so also in docs/figures)
 """
 import shutil
 from pathlib import Path
@@ -218,12 +220,57 @@ def roc_curves() -> None:
     save(fig, "roc_curves.png", public=True)
 
 
+# ---------------------------------------------------------------- nested CV (decision 38)
+
+def nested_cv() -> None:
+    """(a) E1 AUC in the 50 nested-CV outer folds, with the one-time test result marked;
+    (b) learning curve: mean E1 AUC (+/- SD over folds) by training-set size. Summary values only."""
+    import json
+    folds = pd.read_csv("outputs/progression/nested_cv/folds.csv")
+    summary = json.loads(Path("outputs/progression/nested_cv/summary.json").read_text())
+    test_auc = summary["chance_check"]["test_auc_e1"]
+    e1 = folds[(folds["variant"] == "E1")]["auc"]
+
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.1), gridspec_kw={"width_ratios": [1.1, 1]})
+    a.hist(e1, bins=np.arange(0.45, 0.80, 0.025), color=BLUE, edgecolor=SURFACE, linewidth=2)
+    a.axvline(e1.mean(), color=INK2, lw=1.2)
+    a.axvline(test_auc, color=ORANGE, lw=2, ls=(0, (5, 2)))
+    top = a.get_ylim()[1] * 1.25
+    a.set_ylim(0, top)
+    a.text(e1.mean() + 0.005, top * 0.97, f"CV mean\n{e1.mean():.3f}", color=INK2, fontsize=7.6, va="top")
+    a.text(test_auc - 0.005, top * 0.97, f"test, once\n{test_auc:.3f}", color=INK, fontsize=7.6, ha="right",
+           va="top")
+    a.set_xlabel("ROC-AUC (E1, logistic regression)")
+    a.set_ylabel("Outer folds (of 50)")
+    a.set_title("a  Nested CV fold results", loc="left", color=INK, fontsize=9.5)
+
+    rows = []
+    for v in ("E1_f25", "E1_f50", "E1_f75", "E1"):
+        s = summary["variants"][v]
+        rows.append((s["n_train_mean"], s["auc_mean"], s["auc_sd"]))
+    n, m, sd = map(np.array, zip(*rows))
+    b.fill_between(n, m - sd, m + sd, color=BLUE, alpha=0.15, lw=0)
+    b.plot(n, m, color=BLUE, lw=2, marker="o", ms=6, mec=SURFACE, mew=1.5)
+    for x, y in zip(n, m):
+        b.text(x, y + 0.012, f"{y:.3f}", ha="center", color=INK2, fontsize=7.6)
+    b.axhline(0.5, color=MUTED, lw=1, ls=(0, (4, 3)))
+    b.text(n[-1], 0.505, "chance", color=MUTED, fontsize=7, ha="right")
+    b.set_xticks(n, [f"{int(round(x))}" for x in n])
+    b.set_ylim(0.45, 0.75)
+    b.set_xlabel("Training subjects per fold")
+    b.set_ylabel("Mean ROC-AUC (band: ±1 SD)")
+    b.set_title("b  Learning curve", loc="left", color=INK, fontsize=9.5)
+    fig.tight_layout(w_pad=3)
+    save(fig, "nested_cv.png", public=True)
+
+
 def main() -> None:
     print("Writing report figures:")
     cohort_flow()
     brain_age_test()
     bag_groups()
     roc_curves()
+    nested_cv()
 
 
 if __name__ == "__main__":

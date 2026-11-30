@@ -5,6 +5,46 @@ Step numbers refer to `ROADMAP.md`. Never put subject IDs or data values here.
 
 ---
 
+## 2026-11-30 to 2026-12-01 (Session 12)
+
+**Current step:** 10 (FYP-I deliverables). All research work of FYP-I is done; report updated and
+shortened; slides and supervisor sign-offs remain.
+
+**Done**
+- Review concern 1, labels (decision 37): `src/cohort/dementia_cause.py`, `bag_stats --ad-only`,
+  `src/progression/sensitivity_ad_only.py`. Without the 6 non-AD progressors: BAG difference
+  +2.29 y (p 7e-9), test E2 - E1 +0.002 (p 0.77). Conclusions unchanged.
+- Review concern 2, low test AUC (decision 38): `src/progression/nested_cv.py` on the 384 train +
+  val subjects (test untouched). E1 AUC 0.639 (SD 0.052), E2 - E1 -0.004; 27.6% of test-sized
+  subsets score <= 0.576, so the test result is consistent with sampling variation; learning curve
+  0.561 -> 0.639 and still rising; class weights make no difference.
+- Review concern 3, reproducibility: clean clone + fresh env reproduce every output from the
+  stored scans; 17 of 20 re-preprocessed scans identical (3 differ slightly, registration
+  threading). `docs/REPRODUCIBILITY.md`, `src/utils/fingerprint.py`, `configs/fingerprints.yaml`.
+- Decision 39 (team choice): concerns 1 and 3 stay out of the report, summarised for FYP-II in the
+  new `docs/fyp2_context_review.md`; CLAUDE.md, README and PROJECT_CONTEXT point to it.
+- Report: concern 2 added as 6.2.4 (Table 8, new Figure 9 `docs/figures/nested_cv.png`, frozen
+  test labelled main result, nested CV supporting); FYP-I tasks divided per member (Table 10);
+  every chapter rewritten shorter and plainer: 40 -> 32 pages. Built with
+  `NODE_PATH=<folder>/node_modules node src/report/build_report.js`, fields updated in Word.
+- Team guide (private artifact, local `outputs/report/FYP-I_Team_Guide.html`) updated: nested CV
+  section, why CV does not replace the test, task leads, admin items done.
+- Admin (roadmap steps 1-3): Anfas and Asher confirmed IDA access, GitHub access, a test branch
+  and the `fyp` environment.
+
+**Next**
+1. Push the session 12 commits (waiting for Farrukh's go-ahead).
+2. Presentation slides.
+3. Supervisor: sign-off on the cohort definition, the report and the FYP-II plan; submission date.
+4. Team checks Table 10 (task split) and the timeline in the report.
+5. Optional cleanup: `D:/fyp-repro` and the `fyp-repro` conda env (only on Farrukh's OK).
+
+**Open questions**
+- Grey-matter features and training on train + validation for FYP-II (supervisor, decided in
+  advance). Frozen model files and preprocessed scans backed up in the university Drive?
+
+---
+
 ## 2026-11-30 (Session 11)
 
 **Current step:** 10 (FYP-I deliverables): report drafted, team guide published. Three review

@@ -16,6 +16,8 @@ Outcome as labelled (decision 37): **progression to dementia within 36 months (9
 due to AD)**. ADNI's diagnosis code says "Dementia" without the cause; 148 of 154 progressors
 are recorded as AD. Results use these labels; an AD-only sensitivity analysis without the 6
 others is reported alongside (FYP-I: unchanged conclusions; E3-E5: both versions reported).
+The FYP-I report keeps the shorter wording "dementia within 36 months" and leaves the label and
+reproducibility checks out (decision 39); they are in `docs/fyp2_context_review.md`.
 
 ## 2. Research questions
 
@@ -100,6 +102,10 @@ external datasets.
 | Trustworthy AI & Integration | XAI, calibration, experiment tracking, final integration |
 
 All members share literature review, evaluation, report writing and presentations.
+
+FYP-I task leads (report Table 10): Farrukh - preprocessing, brain-age models, bias correction,
+BAG; Anfas - cohorts, labels, splits, MCI features, E1/E2, DeLong, nested CV; Asher - literature
+review, tests, logs, figures, report and slides drafts. Scan QC by eye and the report were shared.
 
 ## 10. Tools
 
