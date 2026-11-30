@@ -97,6 +97,12 @@ use a test set are run **once**, after the pipeline is frozen; the scripts refus
    ```
 6. **Tests**: `python -m pytest` (about 20 s). Tests that need ADNI data skip themselves when the
    data is not on the machine.
+7. **Identical files?** `python -m src.utils.fingerprint` (add `--scans` for the preprocessed
+   scans) compares your files with the fingerprints in `configs/fingerprints.yaml`. How this was
+   verified on a clean copy: [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md).
+8. **Review analyses** (session 12): `python -m src.cohort.dementia_cause`, then
+   `python -m src.brain_age.bag_stats --ad-only` and `python -m src.progression.sensitivity_ad_only`
+   (decision 37); `python -m src.progression.nested_cv` (decision 38, about 26 min).
 
 Results of every run: [docs/experiment_log.md](docs/experiment_log.md).
 

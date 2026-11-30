@@ -97,8 +97,11 @@ Tick items as they are completed. Steps are done in order.
       (2026-11-30: nested CV AUC 0.639, SD 0.052; 27.6% of test-sized subsets score <= 0.576,
       so the test result is consistent with sampling variation; E2 - E1 -0.004; learning curve
       still rising; class weights make no difference. Still to add to report Ch. 5-6)
-- [ ] Review concern 3, reproducibility: clean-clone rerun, identical-output check, preprocessing
+- [x] Review concern 3, reproducibility: clean-clone rerun, identical-output check, preprocessing
       spot check, `docs/REPRODUCIBILITY.md` with output fingerprints (session 12)
+      (2026-11-30: everything from the stored scans onwards identical in a clean clone + fresh
+      env; 17 of 20 re-preprocessed scans identical, 3 differ slightly (registration threading);
+      `python -m src.utils.fingerprint`)
 
 ## Step 10: FYP-I deliverables
 - [ ] Report: literature review, cohort flow diagram, preprocessing, brain age, BAG, E1/E2

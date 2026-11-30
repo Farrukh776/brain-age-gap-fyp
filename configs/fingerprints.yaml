@@ -1,0 +1,37 @@
+# SHA-256 (first 16 hex) of the files behind the FYP-I results; checked by
+# python -m src.utils.fingerprint (docs/REPRODUCIBILITY.md). Hashes only, no IDs.
+preprocessing_config: configs/preprocessing.yaml
+files:
+  data/tables/cn_cohort.csv: f7e7e01f3a830e86
+  data/tables/mci_cohort.csv: 306b8bb2325e521f
+  data/tables/cn_splits.csv: 8d29c0c9cc013696
+  data/tables/mci_splits.csv: 0226f3520e4e2998
+  data/tables/cn_train_scans.csv: afd61ddafe99204b
+  data/tables/mci_dementia_cause.csv: 1a2d07176eb9aa09
+  data/features/voxels_4mm.npy: 4cf65a513e56db7f
+  data/features/voxels_4mm_index.csv: 9e005f26867964e8
+  data/features/voxels_4mm_mask.npy: 88861688153dccb2
+  data/features/mci_voxels_4mm.npy: 2a2ebadb4c7e8258
+  data/features/mci_voxels_4mm_index.csv: f3ebebdc688e82ca
+  outputs/brain_age/bias/correction.json: e69546fdb639043b
+  outputs/brain_age/final/cn_val_predictions.csv: c082f79221aa902d
+  outputs/brain_age/final/cn_test_predictions.csv: 2e97ab698f0f480b
+  outputs/brain_age/final/mci_predictions.csv: 96aedf35ea429d0c
+  outputs/brain_age/bag/bag_table.csv: af2fbf099adf0819
+  outputs/brain_age/bag/bag_stats_train_validation.json: 33fe21d8260a55d2
+  outputs/brain_age/bag/bag_stats_train_validation_AD_only.json: e37be28561bb3cc4
+  outputs/progression/E1/cv_results.csv: ae5f20505092d526
+  outputs/progression/E2/cv_results.csv: 0d35d05829e3e816
+  outputs/progression/E1/models/logistic_regression.joblib: ae0ef9b1759fb884
+  outputs/progression/E1/models/random_forest.joblib: 26a0b2757eb1baf0
+  outputs/progression/E2/models/logistic_regression.joblib: 0f91a9cff48646cd
+  outputs/progression/E2/models/random_forest.joblib: 07c6112e6764fc56
+  outputs/progression/test/test_predictions.csv: 603c2a2460fd045a
+  outputs/progression/test/val_metrics_ad_only.json: f246270f7780d87b
+  outputs/progression/test/test_metrics_ad_only.json: 44b0dd787d393ecf
+  outputs/progression/nested_cv/folds.csv: 8a06371cd87705bd
+  outputs/progression/nested_cv/per_k.csv: c3aa190719c1483e
+  outputs/progression/nested_cv/oof.csv: dee8a72620ed9fa8
+processed_scans:          # every scan the models use (verify_processed.load_scans)
+  n: 2489
+  sha256: d6d461aff71fd03b
