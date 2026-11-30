@@ -88,8 +88,12 @@ Tick items as they are completed. Steps are done in order.
 - [x] E2 vs E1 comparison (DeLong or bootstrap) with confidence intervals
       (LR difference +0.002, DeLong 95% CI [-0.011, +0.014], p 0.77: no evidence age adds)
 
-- [ ] Supporting analysis: nested repeated cross-validation of E1/E2 on the 384 non-test MCI
-      subjects (option B; decision 37 to be written first; planned for session 12)
+- [ ] Review concern 1, labels: AD-only sensitivity analysis (6 non-AD progressors excluded) and
+      outcome renamed "dementia within 36 months (96% due to AD)" (decision 37; session 12)
+- [ ] Review concern 2, low test AUC: nested repeated CV, learning curve, class-imbalance and
+      feature checks on the 384 non-test MCI subjects (decision 38; session 12)
+- [ ] Review concern 3, reproducibility: clean-clone rerun, identical-output check, preprocessing
+      spot check, `docs/REPRODUCIBILITY.md` with output fingerprints (session 12)
 
 ## Step 10: FYP-I deliverables
 - [ ] Report: literature review, cohort flow diagram, preprocessing, brain age, BAG, E1/E2

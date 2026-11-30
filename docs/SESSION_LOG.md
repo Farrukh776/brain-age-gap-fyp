@@ -7,8 +7,9 @@ Step numbers refer to `ROADMAP.md`. Never put subject IDs or data values here.
 
 ## 2026-11-30 (Session 11)
 
-**Current step:** 10 (FYP-I deliverables): report drafted, team guide published. Next session: a
-supporting nested cross-validation for E1/E2 (option B, below), then the presentation slides.
+**Current step:** 10 (FYP-I deliverables): report drafted, team guide published. Three review
+concerns were raised (labels, low E1/E2 test AUC, reproducibility); session 12 works through them
+before the slides.
 
 **Done**
 - Report: Table 1 row for Moradi 2015 corrected (its AUC comes from cross-validation with no
@@ -21,16 +22,34 @@ supporting nested cross-validation for E1/E2 (option B, below), then the present
   why the test set is small, dataset size and rows for E1-E5, voxels and PCA in plain words,
   a defence section on size and scores, and the nested cross-validation plan.
 - From now on commits carry no Claude co-author line (team request).
+- Review concern 1 (labels) checked: the progressor label uses ADNI's general "Dementia" code. At
+  the visit that made each progressor a progressor, 148 of 154 (96%) were recorded as dementia due
+  to AD and 6 (4%) as another cause (3 train, 1 val, 2 test). Recorded in
+  `docs/cohort_definition.md`. Nothing changed yet.
 
-**Next (session 12)**
-1. Write decision 37 BEFORE running: supporting nested cross-validation for E1 and E2 on the 384
-   MCI train + validation subjects only (test 69 untouched; frozen models unchanged): 10 repeats
-   x 5 outer folds, logistic regression only, the same grid and inner 5-fold CV tuning as
-   decision 33 inside every outer training part, same seed; report mean AUC, spread, and the
-   paired E2 - E1 difference across rounds; reported next to the frozen test, never instead of
-   it. Random forest left out (about 13 hours); optional later.
-2. Write `src/progression/nested_cv.py`, run it in the background (about 1.5-2 hours), log it.
-3. Presentation slides; supervisor approval of the report; open items from session 10.
+**Next (session 12)** - work through the three review concerns; write each decision BEFORE running
+1. Labels (decision 37): keep the pre-specified labels as primary; rename the outcome everywhere to
+   "progression to dementia within 36 months (96% recorded as due to AD)"; add an AD-only
+   sensitivity analysis excluding the 6 non-AD progressors: BAG group test on train + val, and
+   E1/E2 test metrics recomputed from the frozen predictions without them (no retraining); for
+   E3-E5 report both, main labels primary. Update report (Ch. 1, 3, 6), team guide, PROJECT_CONTEXT.
+2. Low E1/E2 performance (decision 38), on the 384 train + val subjects only (test 69 untouched,
+   frozen models unchanged): (a) nested repeated CV, option B: 10 repeats x 5 outer folds,
+   logistic regression, decision 33 grid tuned by inner 5-fold CV inside every outer training part,
+   seed 42; mean AUC, spread, paired E2 - E1 difference; how often a ~69-person held-out group
+   scores <= 0.58 (is the test result chance variation?); (b) learning curve: CV AUC at 25/50/75/
+   100% of training subjects; (c) class imbalance: weighted vs unweighted, PR-AUC vs 0.34 chance;
+   (d) features: how many PCA components carry signal; errors by ADNI phase and age. Supporting
+   results, reported next to the frozen test, never instead of it. New script
+   `src/progression/nested_cv.py` (about 1.5-2 h in the background).
+3. Reproducibility (no decision needed; documentation): fresh clone into a temp folder + fresh
+   environment from the pinned requirements; run the 16 tests there; rerun the deterministic steps
+   from the clean copy against local data (cohorts, feature table, E1/E2 training, validation check,
+   BAG table and stats, report metrics) and confirm identical outputs; re-preprocess about 20 scans
+   and compare voxel by voxel; CNN not retrained (frozen weights already reproduce predictions,
+   hash-checked). Write `docs/REPRODUCIBILITY.md`: what was verified, how, and SHA-256 fingerprints
+   of key output tables, so a teammate can rerun the README steps and check identical files.
+4. Then: presentation slides; supervisor approval of the report; open items from session 10.
 
 **Open questions**
 - Unchanged from session 10 (supervisor sign-off on the cohort definition and report, team

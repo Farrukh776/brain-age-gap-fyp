@@ -50,6 +50,16 @@ Outcome definition:
 - **Progressor (label 1):** diagnosed with dementia at any visit within the window
 - **Stable (label 0):** never diagnosed with dementia within the window, and has a diagnosis
   visit at 36 months or later
+- **Cause of dementia (checked 2026-11-30, after modelling; the rule above is unchanged):** the
+  label uses ADNI's general diagnosis code (DIAGNOSIS = 3, "Dementia"), which does not name the
+  cause. DXSUM records the suspected cause (ADNI1: DXAD / DXOTHDEM; GO, 2, 3: DXDDUE 1 = due to
+  Alzheimer's disease, 2 = other etiology). At the visit that made each of the 154 progressors a
+  progressor: 148 (96%) were recorded as dementia due to AD (137 probable, 9 possible, 2 not
+  recorded) and 6 (4%) as another cause (3 other, 1 PSP, 1 NPH, 1 primary progressive
+  aphasia); by split 3 train, 1 validation, 2 test. The outcome is therefore "progression to
+  dementia within 36 months (96% recorded as due to AD)". An AD-only sensitivity analysis
+  (excluding the 6) is planned for session 12; the original labels stay primary because they
+  were fixed before any model was trained.
 
 Exclusion:
 - Diagnosed CN at any follow-up visit (reverters), unless already a progressor
