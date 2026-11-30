@@ -302,7 +302,7 @@ const ch2 = [
     ["Cole et al. [8]", "CNN on grey-matter maps and raw scans", "Reliable and heritable brain age", "Large data needed; grey-matter maps need extra processing", "Shows CNNs work on minimally processed T1 scans"],
     ["Peng et al. [9]", "Lightweight CNN (SFCN) on linearly registered T1", "MAE 2.14 years; beats elastic net at every training size", "Trained on about 13,000 people", "Model design and input type close to ours"],
     ["Gaser et al. [6]", "BrainAGE to predict MCI-to-AD conversion (ADNI)", "Beat cognitive scores and fluid markers", "Mixed field strengths; no direct test against age", "The question our E4 vs E2 comparison tests"],
-    ["Moradi et al. [14]", "Voxel MRI features + age + cognition", "AUC 0.77 (MRI) and 0.90 (combined)", "Feature selection on the same data; one dataset", "Benchmark for our MRI-only model; age matters"],
+    ["Moradi et al. [14]", "Voxel MRI features + age + cognition", "AUC 0.77 (MRI) and 0.90 (combined)", "Cross-validated only, no separate test set; one dataset", "Benchmark for our MRI-only model; age matters"],
     ["Wen et al. [16]", "Review and reproducible CNN evaluation", "Exposes data leakage in published work", "Classification of current diagnosis, not BAG", "Basis for our leakage controls"],
     [{ b: "Our project" }, "Brain age (CNN) on CN; nested models E1–E5 on MCI", "Same people and folds in every experiment; test set used once; every scan checked", "Small test set (69 MCI); 3 T scans only", "Tests BAG beyond age directly"],
   ], W(1.15, 1.45, 1.45, 1.45, 1.4), { size: 18 }),
