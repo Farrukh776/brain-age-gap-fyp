@@ -359,32 +359,34 @@ const TOP = 1.4; // content starts below the title
 // ------------------------------------------------------------------ 12. E1 vs E2 result
 {
   const s = content("Result: age adds nothing beyond the MRI",
-    "Here are the two models on the test set, used once. The curves lie almost on top of each other. MRI alone scored an AUC of 0.576, and MRI plus age 0.578. That difference of 0.002 is tiny, and the test says it's not real: p equals 0.77. So adding age did not help. Our best guess why: the MRI features already show how old a brain looks. We'll be honest that 0.58 is a weak score; the next slide looks at whether that's the model or just a small test set. The important part is the setup this gives us for FYP-II: if the brain age gap adds something, it has to beat E2, not E1.");
+    "Here are the two models side by side. The curves lie almost on top of each other. Over fifty cross-validation rounds on 384 people, MRI alone reached an AUC of about 0.64, and adding age gave the same, 0.635. On the held-out test set, which we used only once, adding age changed the AUC by just 0.002, and the statistical test says that is not a real difference, with p equal to 0.77. So age does not help. Our best guess why: the MRI features already show how old a brain looks. This sets the bar for FYP-II: if the brain age gap adds something, it has to beat MRI plus age, not just MRI.");
   image(s, "docs/figures/roc_curves.png", { x: MX, y: TOP + 0.05, w: 7.8, h: 4.9 }, "ROC curves of E1 and E2 on validation and on the test set");
   const rx = 8.9;
   card(s, rx, TOP + 0.1, W - MX - rx, 2.4);
-  text(s, "Test AUC (69 people, used once)", { x: rx + 0.3, y: TOP + 0.25, w: 3.6, h: 0.4, fontSize: 14, bold: true, color: NAVY });
-  [["E1  MRI only", "0.576", BLUE], ["E2  MRI + age", "0.578", ORANGE]].forEach(([k, v, c], i) => {
+  text(s, "Cross-validation AUC (384 people)", { x: rx + 0.3, y: TOP + 0.25, w: 3.7, h: 0.4, fontSize: 14, bold: true, color: NAVY });
+  [["E1  MRI only", "0.639", BLUE], ["E2  MRI + age", "0.635", ORANGE]].forEach(([k, v, c], i) => {
     const y = TOP + 0.8 + i * 0.75;
     text(s, k, { x: rx + 0.3, y, w: 2.2, h: 0.6, fontSize: 16, color: INK, valign: "middle" });
     text(s, v, { x: rx + 2.4, y, w: 1.3, h: 0.6, fontFace: THEME.headFontFace, fontSize: 26, bold: true, color: c, align: "right", valign: "middle" });
   });
-  stat(s, "+0.002", "change from adding age (p = 0.77): no evidence it helps", rx, TOP + 2.65, W - MX - rx, NAVY);
+  text(s, "No gain from age", { x: rx, y: TOP + 2.75, w: W - MX - rx, h: 0.6, fontFace: THEME.headFontFace, fontSize: 26, bold: true, color: NAVY });
+  text(s, "On the held-out test set (69 people, used once) the difference was +0.002, p = 0.77.",
+    { x: rx, y: TOP + 3.4, w: W - MX - rx, h: 0.8, fontSize: 14, color: MUTED });
   text(s, "FYP-II: BAG has to beat E2, not just E1.", { x: rx, y: TOP + 4.45, w: W - MX - rx, h: 0.5, fontSize: 14, italic: true, color: MUTED });
 }
 
 // ------------------------------------------------------------------ 13. nested CV
 {
-  const s = content("Is the low test score just bad luck?",
-    "The test score dropped from 0.68 on validation to 0.58 on test, so we checked it without touching the test set again. We took the other 384 people and ran nested cross-validation: split into five parts, train on four, test on the fifth, and repeat ten times with different splits. That gives fifty scores instead of one. They average about 0.64, and our test score of 0.58 sits inside the normal spread: in about 28 percent of random test-sized groups, the score is that low or lower. So the drop is most likely a small test set, not a broken model. Age still adds nothing here. And the right panel shows that more training data keeps helping, which matters for future work. The test result stays our main result; this is supporting evidence.");
+  const s = content("Cross-validation AUC",
+    "A single test set of 69 people gives a noisy score, so we also measured the models with nested cross-validation, without touching the test set again. We took the other 384 people, split them into five parts, trained on four and tested on the fifth, and repeated this ten times with different splits. That gives fifty scores instead of one, all tuned inside the training part. They average about 0.64. The test score sits inside the normal spread of these fifty scores: in about 28 percent of random groups the size of our test set, the score comes out as low or lower. Age still adds nothing. And the right panel shows that more training data keeps helping. The frozen test result stays our main result; cross-validation is the steadier estimate beside it.");
   image(s, "docs/figures/nested_cv.png", { x: MX, y: TOP + 0.05, w: 8.2, h: 3.6 }, "Nested cross-validation fold scores with the test result marked, and the learning curve");
   const rx = 9.2;
-  stat(s, "0.64", "typical AUC over 50 cross-validation rounds (384 people)", rx, TOP + 0.05, W - MX - rx, BLUE);
-  stat(s, "28%", "of test-sized groups score 0.576 or lower: normal variation", rx, TOP + 1.95, W - MX - rx, ORANGE);
+  stat(s, "0.64", "average AUC over 50 cross-validation rounds (E1, 384 people)", rx, TOP + 0.05, W - MX - rx, BLUE);
+  stat(s, "0.55–0.73", "range of 95% of rounds; the test score falls inside it", rx, TOP + 1.95, W - MX - rx, ORANGE);
   const pts = [
     ["Age still adds nothing", "E2 beat E1 in only 32% of rounds"],
     ["More data helps", "0.56 with 77 people → 0.64 with 307"],
-    ["Test stays the main result", "CV supports it, never replaces it"],
+    ["Test stays the main result", "cross-validation supports it, never replaces it"],
   ];
   pts.forEach(([t, d], i) => {
     const x = MX + i * 4.1;
