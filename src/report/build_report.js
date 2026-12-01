@@ -304,13 +304,14 @@ const ch3 = [
   P("Our solution is a research pipeline with six stages (Figure 1). ADNI scans and tables become two cohorts, every scan is preprocessed and checked, a brain-age model trained on healthy people gives each MCI person a BAG, and nested models predict who progresses within 36 months. FYP-I covers everything up to E2."),
   ...figure("docs/figures/pipeline_overview.png", 6.0, "Overview of the pipeline"),
   H2("3.2 Methodology and Development Process"),
-  P("We worked step by step through a ten-step roadmap, finishing and checking each step before starting the next. Any choice that could affect the results was written in a decision log before we used it (38 decisions by the end of FYP-I), and every model run went into an experiment log. In research, the main danger is a result that is quietly biased, and fixing the rules before seeing the results is the simplest protection."),
+  P("We worked step by step through a ten-step roadmap, finishing and checking each step before starting the next. Any choice that could affect the results was written in a decision log before we used it (39 decisions by the end of FYP-I), and every model run went into an experiment log. In research, the main danger is a result that is quietly biased, and fixing the rules before seeing the results is the simplest protection."),
   H3("3.2.1 Data and cohorts"),
   P("Data used in the preparation of this article were obtained from the Alzheimer's Disease Neuroimaging Initiative (ADNI) database (adni.loni.usc.edu). The ADNI was launched in 2003 as a public-private partnership, led by Principal Investigator Michael W. Weiner, MD. The primary goal of ADNI has been to test whether serial magnetic resonance imaging (MRI), positron emission tomography (PET), other biological markers, and clinical and neuropsychological assessment can be combined to measure the progression of mild cognitive impairment (MCI) and early Alzheimer's disease (AD) [17]. The clinical and imaging protocols are described in [18] and [19]."),
   P("The cohort rules were fixed before any model was trained (Figure 2). The brain-age cohort has CN people who stayed normal at every later visit. The progression cohort has people with MCI at baseline: progressors were diagnosed with dementia within 36 months, and stable people had no dementia and at least 36 months of follow-up. People who reverted to normal were left out. We used 3 T scans only, because 43% of MCI progressors but only 10% of healthy people had 1.5 T scans, and BAG could otherwise reflect the scanner. Each cohort was split once by person into 70% training, 15% validation and 15% test (seed 42). The final data have 935 CN people (654, 140, 141) and 453 MCI people (316, 68, 69), of whom 34% progressed."),
   ...figure("outputs/figures/cohort_flow.png", 6.0, "How subjects were selected for the two cohorts"),
   H3("3.2.2 MRI preprocessing and quality control"),
-  P("Each T1 scan was corrected for uneven intensity with N4 [20], registered with an affine transform to the MNI ICBM152 template [21] using SimpleITK [22], cropped to 160 × 192 × 160 voxels of 1 mm and normalised. We did not strip the skull or warp brains non-linearly, so atrophy stays visible. We looked at every one of the 2,511 scans by eye. Misaligned scans were redone, scans with artefacts were replaced or dropped, and an automatic tilt check caught about 20 more. That check also found four people enrolled twice under different IDs, who would have leaked between splits. In the end, 1,388 people and 2,489 scans remained."),
+  P("Each T1 scan was corrected for uneven intensity with N4 [20], registered with an affine transform to the MNI ICBM152 template [21] using SimpleITK [22], cropped to 160 × 192 × 160 voxels of 1 mm and normalised. We did not strip the skull or warp brains non-linearly, so atrophy stays visible. Figure 3 shows one scan before and after these steps. We looked at every one of the 2,511 scans by eye. Misaligned scans were redone, scans with artefacts were replaced or dropped, and an automatic tilt check caught about 20 more. That check also found four people enrolled twice under different IDs, who would have leaked between splits. In the end, 1,388 people and 2,489 scans remained."),
+  ...figure("outputs/figures/preprocessing_example.png", 5.6, "One example scan before and after preprocessing: (a) raw T1, (b) after N4 bias correction, (c) after affine registration to MNI, cropping and normalisation. The red line is the template brain outline; with affine alignment, small mismatches at the edge are expected"),
   H3("3.2.3 Brain-age model"),
   P("Our baseline was ridge regression on 4 mm voxels with PCA. The main model was a 3D CNN with five convolution blocks (about 1.2 million weights) on 2 mm images, trained on a Google Colab GPU with the supervisor's approval for the data storage. To correct the age bias using training data only, we trained five CNNs, each on four fifths of the training people, and let each predict the fifth it had not seen. We fitted a straight line to these predictions; the corrected BAG is the raw gap minus that line. The final model averages the five CNNs. We chose it on the validation set and froze it by committing SHA-256 hashes of its files before using the test set once."),
   H3("3.2.4 Progression experiments E1 and E2"),
@@ -362,18 +363,17 @@ const ch4 = [
     ["NFR-005", "All paths and settings live in configuration files.", "Portability"],
   ], W(0.8, 4.1, 1.1)),
   H2("4.3 Use Case Diagram"),
-  P("Not applicable: there is no interactive application. The team runs the pipeline from the command line (Appendix B), and Figure 1 shows its flow."),
+  P("Not applicable: there is no interactive application. The team runs the pipeline from the command line, following the repository README, and Figure 1 shows its flow."),
 ];
 
 // ------------------------------------------------------------------ chapter 5
 const ch5 = [
   H1("5. Design"),
   H2("5.1 System Architecture"),
-  P("The code has one Python package per stage (Figure 3). Each script reads its settings from a configuration file, reads local data and writes local results. Only code, configuration and documents go to GitHub; ADNI-derived files stay on approved storage."),
+  P("The code has one Python package per stage (Figure 4). Each script reads its settings from a configuration file, reads local data and writes local results. Only code, configuration and documents go to GitHub; ADNI-derived files stay on approved storage."),
   ...figure("docs/figures/architecture.png", 5.8, "System architecture"),
   H2("5.2 Database Design"),
-  P("We use no database server; CSV and NumPy files are enough at this size. Tables are linked by the ADNI subject number and the scan's image ID (Figure 4). Which scan to use always comes from a quality-checked table, never from a folder listing."),
-  ...figure("docs/figures/data_design.png", 5.8, "Main data tables and how they are linked"),
+  P("We use no database server; CSV and NumPy files are enough at this size. Tables are linked by the ADNI subject number and the scan's image ID, and each table has one row per subject unless it says otherwise. Which scan to use always comes from a quality-checked table, never from a folder listing."),
   H2("5.3 Key Design Diagrams"),
   P("The key design rule is how a model moves from training to the test set (Figure 5). We train and tune on training data, check on validation, and then freeze the model by committing the hashes of its files. Only then is the test set used, once. The evaluation script checks the hashes, checks that the model still reproduces its validation results, and refuses a second test run. Both the brain-age model and E1/E2 went through this."),
   ...figure("docs/figures/freeze_workflow.png", 5.8, "From training to the one-time test"),
@@ -390,7 +390,7 @@ const ch6 = [
   bullet([{ b: "Brain age: " }, "ridge baseline and 3D CNN, training-only bias correction, final model frozen and tested once."]),
   bullet([{ b: "BAG: " }, "corrected BAG for all 453 MCI people and a pre-planned comparison of the two outcome groups."]),
   bullet([{ b: "E1 and E2: " }, "MRI-only and MRI-plus-age models, frozen and tested once, plus a nested cross-validation check."]),
-  bullet([{ b: "Quality: " }, "16 automated tests, pinned versions and a guide to reproduce every result (Appendix B)."]),
+  bullet([{ b: "Quality: " }, "16 automated tests, pinned versions and a step-by-step guide in the repository to reproduce every result."]),
   H2("6.2 Proof of Concept / Preliminary Results"),
   H3("6.2.1 Brain age"),
   P("The final model (average of five CNNs) had the lowest validation error, and it was the only one tested as the final model; the others in Table 6 are for comparison. On 141 healthy people it had never seen, its MAE was 3.57 years (95% CI 3.10 to 4.07), in line with models trained on similar amounts of data. Before correction the gap fell by 0.40 years per year of age; after it, the slope was -0.025 (Figure 6)."),
@@ -532,7 +532,7 @@ const references = [
 const appendices = [
   H1("Appendices"),
   H2("Appendix A: Key decisions"),
-  P("The decision log has 38 dated decisions, each with its reason. Table 12 lists the ones that affect the results most."),
+  P("The decision log has 39 dated decisions, each with its reason. Table 12 lists the ones that affect the results most."),
   tableCaption("Key decisions from the decision log"),
   table(["No.", "Decision", "Reason"], [
     ["7", "3 T scans only", "Field strength differed between groups"],
@@ -544,20 +544,6 @@ const appendices = [
     ["33", "Same 4 mm voxel features in E1–E5; logistic regression main model", "Fair comparison"],
     ["38", "Nested cross-validation to check the E1/E2 test result", "Fixed before it was run; test set not reused"],
   ], W(0.7, 2.9, 2.6), { size: 18 }),
-  H2("Appendix B: Reproducing the results"),
-  P("Run from the repository root with the project environment active. Steps that use a test set run once and refuse a second run. The repository README lists every command."),
-  ...[
-    "python -m src.cohort.build_cohorts  and  python -m src.cohort.make_splits",
-    "python -m src.preprocessing.preprocess --scans <list>, then the QC scripts",
-    "python -m src.brain_age.extract_features, train_cnn (GPU), bias_correction, predict",
-    "python -m src.brain_age.bag_table  and  python -m src.brain_age.bag_stats",
-    "python -m src.progression.train --config configs/e1.yaml (and e2.yaml)",
-    "python -m src.progression.evaluate --set test --confirm-test (done once)",
-    "python -m src.progression.nested_cv  and  python -m pytest",
-  ].map((c) => new Paragraph({ numbering: { reference: "numbers2", level: 0 }, spacing: { line: 276, after: 60 },
-    children: [new TextRun({ text: c, font: "Consolas", size: 18 })] })),
-  H2("Appendix C: Supervisor approvals"),
-  P("On 23 November 2026 the supervisor approved storing the preprocessed data in the university Google Drive (decision 27) and training the CNN on Google Colab with the university account (decision 28) and with one personal account, on condition that all ADNI data be deleted from it afterwards (decision 29). That deletion is done. Review of the cohort definition is still pending."),
 ];
 
 // ------------------------------------------------------------------ document

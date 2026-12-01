@@ -27,6 +27,10 @@ shortened; slides and supervisor sign-offs remain.
   test labelled main result, nested CV supporting); FYP-I tasks divided per member (Table 10);
   every chapter rewritten shorter and plainer: 40 -> 32 pages. Built with
   `NODE_PATH=<folder>/node_modules node src/report/build_report.js`, fields updated in Word.
+  Later the same day: Appendices B (commands) and C (approvals) and the data-tables figure removed;
+  new Figure 3, one scan before and after preprocessing in three views
+  (`src/report/preprocessing_figure.py --rank 9`: of the 12 best template scores, the one whose
+  brain edge fits the outline best by eye; local only, it is an image of an ADNI scan).
 - Team guide (private artifact, local `outputs/report/FYP-I_Team_Guide.html`) updated: nested CV
   section, why CV does not replace the test, task leads, admin items done.
 - Admin (roadmap steps 1-3): Anfas and Asher confirmed IDA access, GitHub access, a test branch
