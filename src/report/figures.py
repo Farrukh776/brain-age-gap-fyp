@@ -43,9 +43,12 @@ plt.rcParams.update({
 })
 
 
+from src.report.flatten import flatten  # noqa: E402
+
 def save(fig, name: str, public: bool) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT / name)
+    flatten(OUT / name)
     plt.close(fig)
     if public:
         DOCS.mkdir(parents=True, exist_ok=True)

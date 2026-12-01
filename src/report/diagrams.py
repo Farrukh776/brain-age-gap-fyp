@@ -30,6 +30,8 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "savefig.dpi": 300, "savefig.
                      "figure.facecolor": SURFACE})
 
 
+from src.report.flatten import flatten  # noqa: E402
+
 def canvas(w, h):
     fig = plt.figure(figsize=(w, h))
     ax = fig.add_axes([0, 0, 1, 1])
@@ -56,6 +58,7 @@ def arrow(ax, x0, y0, x1, y1, both=False):
 def save(fig, name):
     OUT.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT / name)
+    flatten(OUT / name)
     plt.close(fig)
     print(f"  {name}")
 

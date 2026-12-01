@@ -31,6 +31,8 @@ INK, MUTED = "#0b0b0b", "#52514e"
 RED = "#eb6834"
 
 
+from src.report.flatten import flatten  # noqa: E402
+
 def pick_scan(cfg: dict, rank: int = 9) -> int:
     qc = pd.read_csv(Path(cfg["paths"]["qc_dir"]) / "qc_metrics.csv")
     used = set(load_scans()["image_id"].astype(int))
@@ -100,6 +102,7 @@ def main() -> None:
     fig.tight_layout(h_pad=1.2, w_pad=0.6)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT, dpi=300, bbox_inches="tight", facecolor="white")
+    flatten(OUT)
     print(f"Saved {OUT}")
 
 
